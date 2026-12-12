@@ -116,23 +116,11 @@ int main()
   try
   {
     const bugaev::Rectangle rectangle(
-      bugaev::rect_center,
-      bugaev::rect_width,
-      bugaev::rect_height
-    );
-
+      bugaev::rect_center, bugaev::rect_width, bugaev::rect_height);
     const bugaev::Ring ring(
-      bugaev::ring_center,
-      bugaev::ring_outer_radius,
-      bugaev::ring_inner_radius
-    );
-
+      bugaev::ring_center, bugaev::ring_outer_radius, bugaev::ring_inner_radius);
     const bugaev::Concave concave(
-      bugaev::concave_a,
-      bugaev::concave_b,
-      bugaev::concave_c,
-      bugaev::concave_d
-    );
+      bugaev::concave_a, bugaev::concave_b, bugaev::concave_c, bugaev::concave_d);
 
     shapes.append(rectangle);
     shapes.append(ring);
@@ -174,3 +162,4 @@ int main()
 
   return code;
 }
+
