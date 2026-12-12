@@ -1,51 +1,51 @@
 
-#ifndef Bugaev_Pavel_P6_COMPOSITE_SHAPE_HPP
-#define Bugaev_Pavel_P6_COMPOSITE_SHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
-#include <cstddef>
 #include "shape.hpp"
+#include <cstddef>
 
-namespace bugaev
-{
-  class CompositeShape
-  {
-  public:
-    CompositeShape();
-    CompositeShape(const CompositeShape &other);
-    CompositeShape(CompositeShape &&other) noexcept;
-    ~CompositeShape();
+namespace bugaev {
+class CompositeShape {
+public:
+  CompositeShape() noexcept;
+  CompositeShape(const CompositeShape &other);
+  CompositeShape(CompositeShape &&other) noexcept;
+  ~CompositeShape();
 
-    CompositeShape &operator=(const CompositeShape &other);
-    CompositeShape &operator=(CompositeShape &&other) noexcept;
+  CompositeShape &operator=(const CompositeShape &other);
+  CompositeShape &operator=(CompositeShape &&other) noexcept;
 
-    void append(const Shape &shape);
-    void preappend(const Shape &shape);
-    void add(const Shape &shape, std::size_t index);
+  void append(const Shape &shape);
+  void preappend(const Shape &shape);
+  void add(const Shape &shape);
 
-    Shape &first();
-    const Shape &first() const;
-    Shape &last();
-    const Shape &last() const;
+  Shape &first() noexcept;
+  const Shape &first() const noexcept;
 
-    Shape &at(std::size_t index);
-    const Shape &at(std::size_t index) const;
-    Shape &get(std::size_t index) noexcept;
-    const Shape &get(std::size_t index) const noexcept;
+  Shape &last() noexcept;
+  const Shape &last() const noexcept;
 
-    void remove(std::size_t index);
-    void dropFirst();
-    void dropLast();
-    void clear();
+  Shape &at(std::size_t index);
+  const Shape &at(std::size_t index) const;
 
-    std::size_t size() const;
-    bool empty() const;
+  Shape &get(std::size_t index) noexcept;
+  const Shape &get(std::size_t index) const noexcept;
 
-  private:
-    Shape **shapes_;
-    std::size_t size_;
+  void remove(std::size_t index);
+  void dropFirst();
+  void dropLast();
+  void clear();
 
-    void swap(CompositeShape &other) noexcept;
-  };
-}
+  std::size_t size() const;
+  bool empty() const;
+
+private:
+  Shape **shapes_;
+  std::size_t size_;
+
+  void swap(CompositeShape &other) noexcept;
+};
+} // namespace bugaev
 
 #endif
