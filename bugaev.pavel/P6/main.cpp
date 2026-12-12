@@ -69,7 +69,11 @@ namespace bugaev
       }
     }
 
-    return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
+    return {
+      right - left,
+      top - bottom,
+      {(left + right) * half, (bottom + top) * half}
+    };
   }
 
   static void printShapes(const CompositeShape &shapes)
@@ -162,4 +166,3 @@ int main()
 
   return code;
 }
-
