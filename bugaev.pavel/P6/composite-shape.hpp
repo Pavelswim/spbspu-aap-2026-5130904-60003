@@ -1,3 +1,4 @@
+
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 
@@ -28,13 +29,13 @@ namespace bugaev
 
     Shape &at(std::size_t index);
     const Shape &at(std::size_t index) const;
-    Shape &get(std::size_t index);
-    const Shape &get(std::size_t index) const;
+    Shape &get(std::size_t index) noexcept;
+    const Shape &get(std::size_t index) const noexcept;
 
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
-    void clear() noexcept;
+    void clear();
 
     std::size_t size() const;
     bool empty() const;

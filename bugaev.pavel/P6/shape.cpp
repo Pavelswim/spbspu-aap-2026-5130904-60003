@@ -1,4 +1,5 @@
 #include "shape.hpp"
+
 #include <stdexcept>
 
 void bugaev::Shape::scale(double factor)

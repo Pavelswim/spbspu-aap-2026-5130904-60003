@@ -1,3 +1,4 @@
+
 #include "composite-shape.hpp"
 
 #include <stdexcept>
@@ -165,14 +166,14 @@ const bugaev::Shape &bugaev::CompositeShape::at(std::size_t index) const
   return *shapes_[index];
 }
 
-bugaev::Shape &bugaev::CompositeShape::get(std::size_t index)
+bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) noexcept
 {
-  return at(index);
+  return *shapes_[index];
 }
 
-const bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) const
+const bugaev::Shape &bugaev::CompositeShape::get(std::size_t index) const noexcept
 {
-  return at(index);
+  return *shapes_[index];
 }
 
 void bugaev::CompositeShape::remove(std::size_t index)
@@ -213,7 +214,7 @@ void bugaev::CompositeShape::dropLast()
   remove(size_ - 1);
 }
 
-void bugaev::CompositeShape::clear() noexcept
+void bugaev::CompositeShape::clear()
 {
   for (std::size_t i = 0; i < size_; ++i)
   {
@@ -240,4 +241,3 @@ void bugaev::CompositeShape::swap(CompositeShape &other) noexcept
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
 }
-

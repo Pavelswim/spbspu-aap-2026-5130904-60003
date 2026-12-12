@@ -3,7 +3,7 @@
 #include <new>
 #include <stdexcept>
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 #include "concave.hpp"
 #include "rectangle.hpp"
 #include "ring.hpp"
